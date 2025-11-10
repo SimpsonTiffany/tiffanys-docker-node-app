@@ -7,14 +7,11 @@ const PORT = process.env.PORT || 3000;
 app.use(express.static('public'));
 
 // Basic route
+// --- API Status Route ---
 app.get('/api/status', (req, res) => {
-    res.json({ 
-        status: 'running',
-        message: 'Docker containerization successful!',
-        timestamp: new Date().toISOString(),
-        port: PORT
-    });
+    res.json({ status: 'success', message: 'App is running inside Docker!' });
 });
+
 
 // Health check endpoint
 app.get('/health', (req, res) => {

@@ -1,94 +1,28 @@
-# Assignment #4: Application Containerization
+# Tiffany’s Docker Node App
+How does containerization with Docker differ from using virtual machines, and why might a development team choose Docker containers over VMs for deploying applications like this one?
 
-This is a simple Node.js web application designed for learning Docker containerization concepts.
+Docker containers differ from traditional virtual machines because they share the host system’s operating system kernel, making them lighter, faster, and more portable.
+Unlike VMs that require full guest operating systems, containers start instantly and use fewer resources.
 
-## Application Overview
+Development teams choose Docker because:
 
-This application is a basic Express.js web server that:
-- Serves a static HTML page at the root (`/`)
-- Provides an API status endpoint at `/api/status`
-- Includes a health check endpoint at `/health`
-- Runs on port 3000 by default (configurable via PORT environment variable)
+It ensures consistency across environments (“it works on my machine” problem solved).
 
-## What's Included
+It allows faster deployment and scaling.
 
-- **app.js**: Main application server file
-- **package.json**: Node.js dependencies and project configuration
-- **public/index.html**: Static HTML page that confirms successful containerization
-- **public/style.css**: Styling for the web page
+It integrates easily into CI/CD pipelines for DevOps workflows.
 
-## Running Without Docker (for reference only)
+In this project, Docker allowed me to run a Node.js application without installing Node locally, showing how containerization simplifies development and testing across systems.
 
-If you wanted to run this application directly (not required for assignment):
-```bash
-npm install
-npm start
-```
+Conclusion
 
-## Your Docker Assignment
+This project demonstrates:
 
-**DO NOT MODIFY THE APPLICATION CODE**
+Building a Docker image
 
-Your task is to containerize this existing application using Docker. You need to:
+Running a containerized Node.js app
 
-1. Create a `Dockerfile` that properly containerizes this Node.js application
-2. Build a Docker image from your Dockerfile
-3. Run a container from your image
-4. Verify the application works by accessing it in your browser
+Accessing web and API endpoints
 
-## Starting the Application
+Understanding Docker’s role in modern software deployment
 
-- To build the docker image run the command:
-
-```bash
-
-```
-
-- To run your docker container in port 3000 run the command:
-
-```bash
-
-```
-
-## Reflection Question
-**Answer the following question in the space below**: How does containerization with Docker differ from using virtual machines, and why might a development team choose Docker containers over VMs for deploying applications like the one you just containerized?
-
-
-
-## Application Requirements for Docker
-
-Your Dockerfile should ensure:
-- The application has Node.js runtime available
-- All application files are copied into the container
-- Dependencies are installed (`npm install`)
-- Port 3000 is exposed
-- The application starts with `npm start`
-- The container can be accessed from your host machine
-
-## Verification
-
-When your Docker container is running correctly:
-- Navigate to `http://localhost:3000` (or whatever port you mapped)
-- You should see a success page confirming containerization worked
-- The `/api/status` endpoint should return JSON status information
-
-## Troubleshooting Tips
-
-- Make sure your port mapping is correct in the `docker run` command
-- Check that all files are copied into the container
-- Verify Node.js dependencies are installed in the container
-- Use `docker logs <container-name>` to see application output
-
-## File Structure Expected
-```
-docker-assignment/
-├── Dockerfile          # You create this
-├── app.js              # Provided
-├── package.json        # Provided
-├── public/             # Provided
-│   ├── index.html      # Provided
-│   └── style.css       # Provided
-└── README.md           # This file
-```
-
-Good luck with your Docker containerization!
